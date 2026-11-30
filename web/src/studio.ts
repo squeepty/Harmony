@@ -131,7 +131,6 @@ function render() {
   const finding=state.finding;
   if(state.pattern && !shape(state.pattern))state.pattern=0;
   const finger=shape(state.pattern);
-  buttonState(el("explore"),!finding);buttonState(el("find"),finding);
   for(const id of ["capoControl","markerControl","readout"])el(id).hidden=finding;
   el("explorePanel").inert=finding;el("finderPanel").inert=!finding;el("matches").hidden=!finding;
   el("context").textContent=state.kind==="chord"?"Chord library":"Scale library";
@@ -201,7 +200,27 @@ for(const id of ["key","entry","kind","tuning","capo","mode"]){
     render();
   };
 }
-for(const id of ["explore","find"])el(id).onclick=()=>{stop();state.finding=id==="find";render();};
+let wordIndex=0;
+for(const paragraph of document.querySelectorAll("#credits p")){
+  const words=paragraph.textContent.trim().split(/\s+/);
+  paragraph.replaceChildren();
+  for(const word of words){
+    const ink=document.createElement("span");
+    ink.textContent=word;
+    ink.style.setProperty("--ink-delay",wordIndex++ * 28+"ms");
+    paragraph.append(ink," ");
+  }
+}
+const pages=["explore","find","info"];
+for(const id of pages)el(id).onclick=()=>{
+  stop();
+  for(const page of pages)buttonState(el(page),page===id);
+  el("workspace").hidden=id==="info";
+  el("credits").hidden=id!=="info";
+  if(id==="info")return;
+  state.finding=id==="find";
+  render();
+};
 el("clear").onclick=()=>{fretting.fill(null);render();};
 document.querySelectorAll<HTMLButtonElement>("[data-neck]").forEach(b=>b.onclick=()=>{
   state.neck=b.dataset.neck as keyof typeof neckPhotos;render();

@@ -9,7 +9,8 @@
 <header class="mast"><div class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>Harmony <span>Studio</span></div>
 <a class="original" href="original/">Original skin <span aria-hidden="true">↗</span></a></header>
 <main>
-<nav class="pages" aria-label="Workspace"><button id="explore" aria-pressed="true">Explore</button><button id="find" aria-pressed="false">Find chord</button></nav>
+<nav class="pages" aria-label="Workspace"><button id="explore" aria-pressed="true">Explore</button><button id="find" aria-pressed="false">Find chord</button><button id="info" aria-pressed="false" aria-controls="credits">Info</button></nav>
+<div id="workspace">
 <div class="selection-stack"><section class="selection" id="explorePanel"><div><div id="context" class="caption"></div><div class="name-formula"><h1 id="title"></h1><p id="tones"></p></div></div>
 <div id="selectors"><label>Key<select id="key"></select></label><label>Library<select id="kind"><option value="chord">Chords</option><option value="scale">Scales</option></select></label><label id="entryLabel"><span>Chord</span><select id="entry"></select></label></div>
 <button id="play" class="play">▶ &nbsp; Play</button></section>
@@ -21,4 +22,12 @@
 </section>
 <div id="readout"><section class="sheet"><h2>Staff notation</h2><div id="staff"></div></section><section class="sheet"><h2>Keyboard</h2><div id="keyboard"></div></section></div>
 <section id="matches" class="sheet" hidden><h2>Chord matches</h2><div id="matchList" aria-live="polite"></div></section>
-<p role="alert" id="error"></p></main><script type="module" src="js/studio.js"></script></body></html>
+<p role="alert" id="error"></p></div>
+<article id="credits" aria-labelledby="creditsTitle" hidden>
+<h1 id="creditsTitle">A note about Harmony</h1>
+<p>Around 2009, I wanted to learn Objective-C, so I wrote a little iPhone app for finding chords. That little app became Harmony.</p>
+<p>I eventually put two versions on the App Store. One was free with ads. The other cost 99 cents. Between them, they paid for my developer license a couple of years running, as best I remember.</p>
+<p>For years I thought I’d lost the source code. It turned up again, long after the old project had stopped building in Xcode.</p>
+<p>I’m happy to share the original iPhone code, a web replica of the app as it was then, and the modern version you’re using now. Thanks for giving my little chord finder another play.</p>
+<a href="original/">Play the original version ↗</a>
+</article></main><script type="module" src="js/studio.js"></script></body></html>

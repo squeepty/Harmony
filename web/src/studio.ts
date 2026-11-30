@@ -100,8 +100,10 @@ function drawReadout() {
   const white=[0,2,4,5,7,9,11];let whites=0;
   for(let p=0;p<24;p++){
     const key=document.createElement("span"), black=!white.includes(p%12);
-    key.className="key"+(black?" black":"")+(marked.includes(p)?" on":"");
-    key.textContent=model.internalToSymbol[(model.symbolToInternal.C+p)%12];
+    const selected=marked.includes(p);
+    key.className="key"+(black?" black":"")+(selected?" on":"");
+    if(p===marked[0]) key.classList.add("root");
+    if(selected) key.textContent=model.internalToSymbol[(model.symbolToInternal.C+p)%12];
     if(black) key.style.left=whites/14*100+"%"; else whites++;
     keyboard.append(key);
   }

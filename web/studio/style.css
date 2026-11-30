@@ -33,7 +33,8 @@ h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:n
 .mast .brand span { color:#efad88 }
 .mast .original,.selection .caption,.selection label,#tones { color:#e4d6c4 }
 
-.selection:has(#play:not([hidden])) .name-formula {
+#explorePanel > div:first-child { align-self:flex-start }
+#explorePanel .name-formula {
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
@@ -43,8 +44,8 @@ h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:n
 }
 .name-formula h1, .name-formula p { text-box-trim:trim-both; text-box-edge:cap alphabetic }
 @media (min-width:851px) {
-  .selection:has(#play:not([hidden])) { flex-wrap:nowrap }
-  .selection:has(#play:not([hidden])) > div:first-child { flex:1 1 55% }
+  #explorePanel { flex-wrap:nowrap }
+  #explorePanel > div:first-child { flex:1 1 55% }
   #selectors { flex:1 0 auto; justify-content:center }
 }
 
@@ -61,27 +62,27 @@ h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:n
   #board > .dot:has(+ .hit:hover) { visibility:hidden }
 }
 
-.selection:has(#clear:not([hidden])) {
+.selection-stack { display:grid }
+.selection-stack > .selection { grid-area:1/1; min-width:0 }
+.selection-stack > [inert] { visibility:hidden }
+#finderPanel {
   display:grid;
   grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   gap:3px 12px;
-  padding-block:7px;
 }
-.selection:has(#clear:not([hidden])) > div:first-child,
-.selection:has(#clear:not([hidden])) .name-formula { display:contents }
-.selection:has(#clear:not([hidden])) #context { grid-area:1/1 }
-.selection:has(#clear:not([hidden])) #title { grid-area:1/2; text-align:center; margin:0 }
+#finderPanel .caption { grid-area:1/1; align-self:start }
+#finderPanel #frets { grid-area:1/2; text-align:center; margin:0 }
 #clear { grid-area:1/3; justify-self:end }
 @media (max-width:700px) {
-  .selection:has(#clear:not([hidden])) { grid-template-columns:1fr auto }
-  .selection:has(#clear:not([hidden])) #title { grid-area:2/1/3/-1 }
+  #finderPanel { grid-template-columns:1fr auto }
+  #finderPanel #frets { grid-area:2/1/3/-1 }
   #clear { grid-area:1/2 }
 }
 
-.selection:has(#clear:not([hidden])) #title {
+#finderPanel #frets {
   display:inline-grid;
   grid-template-columns:repeat(6,1fr);
   column-gap:.18em;
   justify-self:center;
 }
-#title small { display:block; min-block-size:1lh; font:600 14px/1.4 "Avenir Next",Avenir,sans-serif; letter-spacing:0; color:#e4d6c4 }
+#frets small { display:block; min-block-size:1lh; font:600 14px/1.4 "Avenir Next",Avenir,sans-serif; letter-spacing:0; color:#e4d6c4 }

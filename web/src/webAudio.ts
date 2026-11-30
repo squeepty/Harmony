@@ -43,8 +43,10 @@ export class WebAudioPlayback implements Playback {
       };
       source.start(start + delay);
     });
+    const noteIntervalSeconds = 0.85;
     await Promise.all(buffers.flatMap((buffer, index) => [
-      schedule(buffer, index), schedule(buffer, buffers.length)
+      schedule(buffer, index * noteIntervalSeconds),
+      schedule(buffer, buffers.length * noteIntervalSeconds)
     ]));
     gain.disconnect();
   }

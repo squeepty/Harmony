@@ -132,13 +132,11 @@ function render() {
   if(state.pattern && !shape(state.pattern))state.pattern=0;
   const finger=shape(state.pattern);
   buttonState(el("explore"),!finding);buttonState(el("find"),finding);
-  for(const id of ["selectors","play","capoControl","markerControl","readout"])el(id).hidden=finding;
-  el("clear").hidden=!finding;el("matches").hidden=!finding;
-  el("context").textContent=finding?"Selected frets · low to high":state.kind==="chord"?"Chord library":"Scale library";
+  for(const id of ["capoControl","markerControl","readout"])el(id).hidden=finding;
+  el("explorePanel").inert=finding;el("finderPanel").inert=!finding;el("matches").hidden=!finding;
+  el("context").textContent=state.kind==="chord"?"Chord library":"Scale library";
   const tab=(values:readonly (number|null)[])=>values.map(f=>f===null||f<0?"×":f).join("  ");
-  const title=el("title");
-  if(finding){
-    title.replaceChildren(...fretting.map((fret,string)=>{
+  el("frets").replaceChildren(...fretting.map((fret,string)=>{
       const column=document.createElement("span");
       column.textContent=fret===null ? "×" : String(fret);
       const pitch=document.createElement("small");
@@ -146,11 +144,8 @@ function render() {
       column.append(pitch);
       return column;
     }));
-  }else{
-    title.textContent=keyName()+" "+entry().name.trim().toLowerCase();
-  }
-  el("tones").hidden=finding;
-  el("tones").textContent=finding?"":pitches().join("  ·  ")+" "+(finger?tab(finger):entry().description);
+  el("title").textContent=keyName()+" "+entry().name.trim().toLowerCase();
+  el("tones").textContent=pitches().join("  ·  ")+" "+(finger?tab(finger):entry().description);
   options("key",model.keys.map(k=>k.name),state.key);
   select("kind").value=state.kind;
   el("entryLabel").firstElementChild!.textContent=state.kind==="chord"?"Chord":"Scale";

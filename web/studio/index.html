@@ -10,9 +10,10 @@
 <a class="original" href="original/">Original skin <span aria-hidden="true">↗</span></a></header>
 <main>
 <nav class="pages" aria-label="Workspace"><button id="explore" aria-pressed="true">Explore</button><button id="find" aria-pressed="false">Find chord</button></nav>
-<section class="selection"><div><div id="context" class="caption"></div><div class="name-formula"><h1 id="title"></h1><p id="tones"></p></div></div>
+<div class="selection-stack"><section class="selection" id="explorePanel"><div><div id="context" class="caption"></div><div class="name-formula"><h1 id="title"></h1><p id="tones"></p></div></div>
 <div id="selectors"><label>Key<select id="key"></select></label><label>Library<select id="kind"><option value="chord">Chords</option><option value="scale">Scales</option></select></label><label id="entryLabel"><span>Chord</span><select id="entry"></select></label></div>
-<button id="play" class="play">▶ &nbsp; Play</button><button id="clear" hidden>Clear fingering</button></section>
+<button id="play" class="play">▶ &nbsp; Play</button></section>
+<section class="selection" id="finderPanel" inert><div class="caption">Selected frets · low to high</div><h1 id="frets"></h1><button id="clear">Clear fingering</button></section></div>
 <section class="instrument" aria-label="Guitar">
 <div class="instrument-head"><h2>Fretboard</h2><div class="necks" aria-label="Guitar neck"><button data-neck="Electric"><i></i>Electric</button><button data-neck="Acoustic"><i></i>Acoustic</button></div></div>
 <div id="neckScroll"><div class="board-wide"><div id="fretNumbers" aria-hidden="true"></div><div class="board-row"><div id="strings"></div><div id="board"></div></div></div></div>

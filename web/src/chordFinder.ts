@@ -5,16 +5,25 @@ export class ChordFinder {
   constructor(readonly music: MusicModel) {}
 
   findChords(inChord: string[]): [string[], string[], string[]] {
-    const roots: string[] = [], names: string[] = [], intervals: string[] = [];
+    const roots: string[] = [],
+      names: string[] = [],
+      intervals: string[] = [];
     for (const [rootIndex, root] of inChord.entries()) {
+      // Each root gets its own copy. Marking a tone "done" consumes that occurrence for this reading.
       const workingChordCopy = [...inChord];
       const currentKeyReference = this.music.symbolToInternal[root];
-      const find = (position: string) => workingChordCopy.indexOf(
-        this.music.internalToSymbol[(currentKeyReference + this.music.positionToHalftone[position]) % 12]
-      );
+      const find = (position: string) =>
+        workingChordCopy.indexOf(
+          this.music.internalToSymbol[
+            (currentKeyReference + this.music.positionToHalftone[position]) % 12
+          ],
+        );
       workingChordCopy[rootIndex] = "done";
-      let chordFoundInterval = "1 ", chordFoundPrefix = "", chordFoundSuffix = "";
+      let chordFoundInterval = "1 ",
+        chordFoundPrefix = "",
+        chordFoundSuffix = "";
       let pos: number;
+      // Try the major third first, then the minor third. Without either, look for a suspension or an open fifth.
       if ((pos = find("3")) !== -1) {
         workingChordCopy[pos] = "done";
         chordFoundInterval += "3 ";
@@ -123,6 +132,7 @@ export class ChordFinder {
           }
         }
       }
+      // Any tones left after the main quality decision contribute both a name modifier and an interval label.
       let middleNotes = "";
       for (const note of workingChordCopy) {
         if (note === "done") continue;
